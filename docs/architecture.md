@@ -58,7 +58,7 @@ pkg/
     parser.go          # ArgoCD parser (Application, ApplicationSet, AppProject)
 
 kcl/                   # KCL deployment module (Kubernetes manifests)
-dagger/                # Dagger CI module (lint, build, image, scan)
+.dagger/clusterscope/  # Dagger CI module (lint, build, image, scan)
 ```
 
 ## Data flow

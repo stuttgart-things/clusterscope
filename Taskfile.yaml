@@ -21,12 +21,12 @@ vars:
     sh: basename $(pwd)
   ORGA_NAME: stuttgart-things
   GO_MODULE: github.com/{{ .ORGA_NAME }}/{{ .PROJECT }}
-  DAGGER_MODULE_DIR: ./dagger
+  DAGGER_MODULE_DIR: ./.dagger/clusterscope
   SOURCE_CODE_DIR: "."
   LINT_REPORT_PATH: /tmp/lint-report-{{ .PROJECT }}.txt
   TEST_REPORT_PATH: /tmp/test-report-{{ .PROJECT }}.txt
   TARGET_IMAGE_REPO: ghcr.io/{{ .ORGA_NAME }}/{{ .PROJECT }}
-  DAGGER_KCL_MODULE: github.com/stuttgart-things/dagger/kcl@v0.82.0
+  DAGGER_KCL_MODULE: github.com/stuttgart-things/dagger/kcl@v1.1.0
   KCL_SOURCE_DIR: kcl
   KCL_PROFILE_FILE: tests/kcl-deploy-profile.yaml
   RENDERED_OUTPUT_PATH: /tmp/rendered-{{ .PROJECT }}.yaml
@@ -247,7 +247,7 @@ tasks:
         echo "Undeploy complete."
 
   trigger-release:
-    desc: Re-run the publish build (image, kustomize, binaries) at a release tag (default: latest tag)
+    desc: "Re-run the publish build (image, kustomize, binaries) at a release tag (default: latest tag)"
     # Releases are cut by merging the release-please PR; this only republishes.
     vars:
       TAG:
@@ -341,8 +341,8 @@ tasks:
           --parameters-file="{{ .PROFILE }}" \
           --address "{{ .KUSTOMIZE_OCI_REPO }}" \
           --tag "{{ .TAG }}" \
-          --user env:GITHUB_USER \
-          --password env:GITHUB_TOKEN \
+          --user env://GITHUB_USER \
+          --password env://GITHUB_TOKEN \
           --progress plain
 
         echo "OCI artifact pushed: {{ .KUSTOMIZE_OCI_REPO }}:{{ .TAG }}"

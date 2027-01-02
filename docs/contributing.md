@@ -42,7 +42,7 @@ go test ./...
 ```bash
 task lint
 # or directly:
-dagger call -m ./dagger lint --src .
+dagger call -m ./.dagger/clusterscope lint --src .
 ```
 
 ## Adding a new parser
